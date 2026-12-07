@@ -129,6 +129,7 @@ class PublicationsAudit
     "/assets/js/main.min.js" => ["script[src]", "src", false],
     "/assets/js/author-contact.js" => ["script[src]", "src", true],
     "/assets/js/about-language.js" => ["script[src]", "src", true],
+    "/assets/js/scholar-metrics.js" => ["script[src]", "src", true],
     "/assets/js/publication-metrics.js" => ["script[src]", "src", true],
     "/assets/js/publications.js" => ["script[src]", "src", true],
     "/assets/js/site-traffic.js" => ["script[src]", "src", true]
@@ -449,6 +450,7 @@ class PublicationsAudit
     check_homepage_identity
     check_footer
     check_profile_metrics_html
+    check_metrics_refresh
     check_author_contacts
     check_research_interests
     check_profile_history
@@ -623,6 +625,28 @@ class PublicationsAudit
         check(link.element_children.first == icon, "Google Scholar SVG must precede the citation value inside its link")
       end
     end
+  end
+
+  def check_metrics_refresh
+    loaders = @document.css("script[src]").select { |node| uri(node["src"])&.path&.end_with?("/assets/js/scholar-metrics.js") }
+    return unless check(loaders.length == 1, "Use one shared statistics loader for desktop and mobile")
+
+    loader = loaders.first
+    check(loader["data-scholar-author"] == "XDljV4YAAAAJ", "Statistics loader must validate the intended Scholar author")
+    check(loader["data-updated"] == @profile_metrics["source_updated"], "Statistics loader must reject sources older than the rendered snapshot")
+    check(loader["data-local-source"] == "#{@config['baseurl']}/assets/data/scholar-metrics.json", "Load statistics from the same site before any cross-origin source")
+    expected_cdn = "https://cdn.jsdelivr.net/gh/#{@config['repository']}@google-scholar-stats/gs_data.json"
+    check(@config["google_scholar_stats_use_cdn"] ? loader["data-cdn-source"] == expected_cdn : !loader.key?("data-cdn-source"), "CDN fallback must honor google_scholar_stats_use_cdn")
+    check(loader["data-raw-source"] == "https://raw.githubusercontent.com/#{@config['repository']}/google-scholar-stats/gs_data.json", "Retain the authoritative raw statistics fallback")
+    feed_path = File.join(File.dirname(html_path), "assets/data/scholar-metrics.json")
+    return unless check(File.file?(feed_path), "Build must contain the same-origin statistics feed")
+
+    feed = JSON.parse(File.read(feed_path))
+    check(feed.keys.sort == %w[scholar_id updated citedby github_stars publications].sort, "Public feed must contain only identity, timestamp, totals, and per-paper counts")
+    check(feed["scholar_id"] == "XDljV4YAAAAJ" && feed["updated"] == @profile_metrics["source_updated"], "Feed and rendered statistics must share the validated source and timestamp")
+    %w[citedby github_stars].each { |key| check(feed[key] == @profile_metrics[key], "Feed #{key} must match the compiled profile snapshot") }
+    papers = feed["publications"]
+    check(papers.is_a?(Hash) && !papers.empty? && papers.all? { |id, value| id.start_with?("XDljV4YAAAAJ:") && value.is_a?(Hash) && value.keys == ["num_citations"] && value["num_citations"].is_a?(Integer) && value["num_citations"] >= 0 }, "Public per-paper feed must contain only valid citation counts for this author")
   end
 
   def check_research_interests
@@ -824,9 +848,11 @@ class PublicationsAudit
       if check(dates.length == 1, "Footer must render one static time[datetime] for its last update")
         date = iso_date(dates.first["datetime"])
         if check(date, "Footer time datetime must be a valid YYYY-MM-DD date")
+          check(dates.first["datetime"] == @config["homepage_last_updated"] && date == Date.new(2026, 11, 17), "Footer last-updated date must stay at the user-requested November content date, independent of builds")
           check(text(dates.first) == date.strftime("%b. %Y"), "Footer time text must match its month and year, such as Oct. 2026")
-          check(text(meta).include?("\u00a9 #{date.year} #{SELF_NAME}"), "Footer must include the static copyright year and Xiaoxi Li")
-          expected_meta = "\u00a9 #{date.year} #{SELF_NAME} Last updated #{date.strftime('%b. %Y')}"
+          copyright = text(meta.element_children.first)
+          check(copyright.match?(/\A\u00a9 \d{4} #{Regexp.escape(SELF_NAME)}\z/), "Footer must include the copyright year and Xiaoxi Li independently of the content date")
+          expected_meta = "#{copyright} Last updated #{date.strftime('%b. %Y')}"
           check(text(meta) == expected_meta, "Footer metadata must contain only its copyright, name, and Last updated time, not visitor totals")
         end
         check(text(meta).include?("Last updated #{text(dates.first)}"), "Footer must label its static time Last updated")

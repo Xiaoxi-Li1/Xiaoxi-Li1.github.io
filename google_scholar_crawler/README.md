@@ -59,6 +59,11 @@ python main.py
 - 每天自动运行一次（UTC 00:00）
 - 自动爬取最新数据
 - 将结果推送到 `google-scholar-stats` 分支
+- `Sync Homepage Metrics` 在爬虫成功后将校验过的数据同步到主页快照和同域 JSON，并请求 GitHub Pages 重新构建；每六小时补查一次。
+- 主页优先请求本站统计文件，失败或过期时依次尝试 CDN 和原始分支，手机端不再只依赖 `raw.githubusercontent.com`。
+- 页脚的内容更新日期独立设置为 `Nov. 2026`，统计自动刷新不会改变该日期。
+
+不要重新添加 `page_build` 爬虫触发器，否则“抓取、同步、重建”会循环触发。页面显示的是最近一次成功抓取的数据，Google Scholar 抓取失败时保留已有数据，不保证秒级更新。
 
 ### 配置 Secrets
 

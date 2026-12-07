@@ -1,0 +1,63 @@
+name: Sync Homepage Metrics
+
+on:
+  workflow_run:
+    workflows: [Get Citation Data]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        description: Rebuild Pages even when statistics are already synchronized
+        type: boolean
+        default: false
+  schedule:
+    - cron: '35 */6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync_site_metrics.yml'
+      - 'google_scholar_crawler/sync_site_metrics.py'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: homepage-metrics-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test snapshot validation
+        run: python3 -m unittest discover -s google_scholar_crawler -p test_sync_site_metrics.py
+      - name: Validate and synchronize statistics
+        id: metrics
+        run: |
+          git fetch origin google-scholar-stats
+          git show FETCH_HEAD:gs_data.json > "$RUNNER_TEMP/gs_data.json"
+          python3 google_scholar_crawler/sync_site_metrics.py --source "$RUNNER_TEMP/gs_data.json"
+          git add _data/profile_metrics.json assets/data/scholar-metrics.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh homepage statistics'
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Request GitHub Pages rebuild
+        if: steps.metrics.outputs.changed == 'true' || inputs.rebuild == true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

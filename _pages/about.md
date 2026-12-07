@@ -187,7 +187,7 @@ I aim to build **Real-World AI Agents** that are reliable, capable, and genuinel
 <footer id="footer" class="homepage-footer" data-site-origin="{{ site.visitor_statistics_origin | escape }}">
   <div class="homepage-footer__meta">
     <span>&copy; {{ site.time | date: '%Y' }} <a href="{{ '/' | relative_url }}" target="_self">Xiaoxi Li</a></span>
-    <span class="homepage-footer__updated">Last updated <time datetime="{{ site.time | date: '%Y-%m-%d' }}">{{ site.time | date: '%b. %Y' }}</time></span>
+    <span class="homepage-footer__updated">Last updated <time datetime="{{ site.homepage_last_updated | date: '%Y-%m-%d' }}">{{ site.homepage_last_updated | date: '%b. %Y' }}</time></span>
   </div>
   <div class="visitor-badge" hidden>
     <img data-visitor-badge data-badge-source="https://visitor-badge.laobi.icu/badge?page_id=https%3A%2F%2Fxiaoxi-li1.github.io%2F&amp;left_text=Total%20Visitors&amp;left_color=%23000000&amp;right_color=%23000000" alt="Total Visitors (live visitor count)" height="18" decoding="async">
