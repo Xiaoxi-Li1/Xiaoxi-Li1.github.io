@@ -1,8 +1,8 @@
 {
   "scholar_id": "XDljV4YAAAAJ",
-  "updated": "2026-12-11T14:16:56.723546Z",
-  "citedby": 3585,
-  "github_stars": 15157,
+  "updated": "2026-12-12T14:10:09.403768Z",
+  "citedby": 3607,
+  "github_stars": 15156,
   "publications": {
     "XDljV4YAAAAJ:2P1L_qKh6hAC": {
       "num_citations": 28
@@ -44,7 +44,7 @@
       "num_citations": 43
     },
     "XDljV4YAAAAJ:LkGwnXOMwfcC": {
-      "num_citations": 441
+      "num_citations": 444
     },
     "XDljV4YAAAAJ:MXK_kJrjxJIC": {
       "num_citations": 33
@@ -53,10 +53,10 @@
       "num_citations": 43
     },
     "XDljV4YAAAAJ:QIV2ME_5wuYC": {
-      "num_citations": 116
+      "num_citations": 118
     },
     "XDljV4YAAAAJ:Se3iqnhoufwC": {
-      "num_citations": 61
+      "num_citations": 62
     },
     "XDljV4YAAAAJ:TFP_iSt0sucC": {
       "num_citations": 86
@@ -65,10 +65,10 @@
       "num_citations": 64
     },
     "XDljV4YAAAAJ:Tyk-4Ss8FVUC": {
-      "num_citations": 239
+      "num_citations": 241
     },
     "XDljV4YAAAAJ:ULOm3_A8WrAC": {
-      "num_citations": 266
+      "num_citations": 270
     },
     "XDljV4YAAAAJ:UebtZRa9Y70C": {
       "num_citations": 11
@@ -83,13 +83,13 @@
       "num_citations": 30
     },
     "XDljV4YAAAAJ:Y0pCki6q_DkC": {
-      "num_citations": 198
+      "num_citations": 199
     },
     "XDljV4YAAAAJ:YFjsv_pBGBYC": {
       "num_citations": 4
     },
     "XDljV4YAAAAJ:YsMSGLbcyi4C": {
-      "num_citations": 790
+      "num_citations": 795
     },
     "XDljV4YAAAAJ:_FxGoFyzp5QC": {
       "num_citations": 14
@@ -146,22 +146,22 @@
       "num_citations": 0
     },
     "XDljV4YAAAAJ:qjMakFHDy7sC": {
-      "num_citations": 337
+      "num_citations": 336
     },
     "XDljV4YAAAAJ:rO6llkc54NcC": {
-      "num_citations": 99
+      "num_citations": 101
     },
     "XDljV4YAAAAJ:sSrBHYA8nusC": {
       "num_citations": 0
     },
     "XDljV4YAAAAJ:vV6vV6tmYwMC": {
-      "num_citations": 186
+      "num_citations": 188
     },
     "XDljV4YAAAAJ:yD5IFk8b50cC": {
       "num_citations": 3
     },
     "XDljV4YAAAAJ:zA6iFVUQeVQC": {
-      "num_citations": 39
+      "num_citations": 40
     }
   }
 }
