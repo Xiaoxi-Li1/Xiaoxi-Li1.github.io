@@ -1,11 +1,14 @@
 {
   "scholar_id": "XDljV4YAAAAJ",
-  "updated": "2026-12-14T13:12:09.387660Z",
-  "citedby": 3618,
-  "github_stars": 15229,
+  "updated": "2026-12-15T18:59:18.250372Z",
+  "citedby": 3634,
+  "github_stars": 15220,
   "publications": {
+    "XDljV4YAAAAJ:1qzjygNMrQYC": {
+      "num_citations": 0
+    },
     "XDljV4YAAAAJ:2P1L_qKh6hAC": {
-      "num_citations": 28
+      "num_citations": 29
     },
     "XDljV4YAAAAJ:4OULZ7Gr8RgC": {
       "num_citations": 20
@@ -44,16 +47,16 @@
       "num_citations": 43
     },
     "XDljV4YAAAAJ:LkGwnXOMwfcC": {
-      "num_citations": 445
+      "num_citations": 446
     },
     "XDljV4YAAAAJ:MXK_kJrjxJIC": {
       "num_citations": 33
     },
     "XDljV4YAAAAJ:NhqRSupF_l8C": {
-      "num_citations": 44
+      "num_citations": 43
     },
     "XDljV4YAAAAJ:QIV2ME_5wuYC": {
-      "num_citations": 118
+      "num_citations": 119
     },
     "XDljV4YAAAAJ:Se3iqnhoufwC": {
       "num_citations": 62
@@ -62,13 +65,13 @@
       "num_citations": 86
     },
     "XDljV4YAAAAJ:Tiz5es2fbqcC": {
-      "num_citations": 64
+      "num_citations": 65
     },
     "XDljV4YAAAAJ:Tyk-4Ss8FVUC": {
-      "num_citations": 237
+      "num_citations": 245
     },
     "XDljV4YAAAAJ:ULOm3_A8WrAC": {
-      "num_citations": 272
+      "num_citations": 273
     },
     "XDljV4YAAAAJ:UebtZRa9Y70C": {
       "num_citations": 11
@@ -92,7 +95,7 @@
       "num_citations": 4
     },
     "XDljV4YAAAAJ:YsMSGLbcyi4C": {
-      "num_citations": 798
+      "num_citations": 801
     },
     "XDljV4YAAAAJ:_FxGoFyzp5QC": {
       "num_citations": 15
@@ -137,7 +140,7 @@
       "num_citations": 0
     },
     "XDljV4YAAAAJ:kNdYIx-mwKoC": {
-      "num_citations": 45
+      "num_citations": 46
     },
     "XDljV4YAAAAJ:ldfaerwXgEUC": {
       "num_citations": 4
