@@ -44,7 +44,7 @@ class PublicationsAudit
       "title" => "Research Experiences",
       "entries" => [
         { "start" => "2026-05", "end" => "Present", "logo" => "bytedance.svg", "program" => "Seed-LLM Talent",
-          "paragraphs" => ["ByteDance Seed, General Agent Team", "Research Intern on RL Scaling for General Agents (Seed-LLM Talent Program)", "Mentors: Wanjun Zhong, Yujia Qin"] },
+          "paragraphs" => ["ByteDance Seed, Posttrain-Work Team", "Research Intern on RL Scaling for General Agents (Seed-LLM Talent Program)", "Mentors: Wanjun Zhong, Yujia Qin"] },
         { "start" => "2025-06", "end" => "2026-05", "logo" => "xiaohongshu.png", "program" => "RedStar",
           "paragraphs" => ["Xiaohongshu, Central Platform Team", "Research Intern on General Agents (RedStar Program)", "Mentors: Wenxiang Jiao, Yuan Lu"] }
       ]
